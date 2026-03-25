@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Land Promoters | Premium Real Estate</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1C1C1C',
+                        secondary: '#CBA135',
+                        background: '#F5F5F5',
+                        text: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F5F5;
+            color: #1A1A1A;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hover-zoom-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-zoom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(28, 28, 28, 0.1);
+        }
+
+        .hover-zoom-img {
+            transition: transform 0.8s ease;
+        }
+        .group:hover .hover-zoom-img {
+            transform: scale(1.05);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1C1C1C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBA135;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a8832a;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-secondary selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-primary border-b border-gray-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold tracking-wider hover:text-secondary transition-colors duration-300">
+                        <span class="text-secondary">GREEN LAND</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-300 hover:text-secondary transition-colors duration-300 text-sm font-semibold tracking-wide uppercase">Home</a>
+                    <a href="#projects" class="text-gray-300 hover:text-secondary transition-colors duration-300 text-sm font-semibold tracking-wide uppercase">Projects</a>
+                    <a href="#about" class="text-gray-300 hover:text-secondary transition-colors duration-300 text-sm font-semibold tracking-wide uppercase">About</a>
+                    <a href="#gallery" class="text-gray-300 hover:text-secondary transition-colors duration-300 text-sm font-semibold tracking-wide uppercase">Gallery</a>
+                    <a href="#contact" class="text-gray-300 hover:text-secondary transition-colors duration-300 text-sm font-semibold tracking-wide uppercase">Contact</a>
+                    <a href="#contact" class="bg-secondary text-primary px-6 py-2.5 rounded-sm font-bold hover:bg-white hover:text-primary transition-all duration-300 uppercase text-sm tracking-wide shadow-[0_0_15px_rgba(203,161,53,0.3)] hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]">Enquire Now</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-secondary focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden hidden bg-primary border-t border-gray-800 pb-4">
+            <div class="px-4 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-3 text-base font-medium text-white hover:text-secondary border-b border-gray-800">Home</a>
+                <a href="#projects" class="block px-3 py-3 text-base font-medium text-white hover:text-secondary border-b border-gray-800">Projects</a>
+                <a href="#about" class="block px-3 py-3 text-base font-medium text-white hover:text-secondary border-b border-gray-800">About</a>
+                <a href="#gallery" class="block px-3 py-3 text-base font-medium text-white hover:text-secondary border-b border-gray-800">Gallery</a>
+                <a href="#contact" class="block px-3 py-3 text-base font-medium text-white hover:text-secondary border-b border-gray-800">Contact</a>
+                <a href="#contact" class="block w-full text-center mt-6 bg-secondary text-primary px-6 py-3 rounded-sm font-bold hover:bg-white transition-colors duration-300 uppercase tracking-wide">Enquire Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center pt-20">
+        <!-- Background Image -->
+        <img class="absolute inset-0 w-full h-full object-cover object-center" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Luxury Villa">
+        <!-- Dark Overlay -->
+        <div class="absolute inset-0 bg-primary/75"></div>
+        
+        <div class="relative z-10 text-center px-4 w-full max-w-5xl mx-auto">
+            <span class="inline-block text-secondary font-bold tracking-[0.2em] uppercase mb-4 px-4 py-1 border border-secondary/30 rounded-sm fade-in bg-primary/20 backdrop-blur-sm">Premium Real Estate</span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-[1.1] fade-in" style="transition-delay: 100ms;">
+                Find Your Dream <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Property 🏡</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed fade-in" style="transition-delay: 200ms;">
+                Exclusive Plots & Luxury Villas in the heart of Tamil Nadu. Experience a lifestyle of comfort, security, and nature.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6 fade-in" style="transition-delay: 300ms;">
+                <a href="#projects" class="bg-secondary text-primary px-8 py-4 rounded-sm font-bold hover:bg-white transition-all duration-300 uppercase tracking-wider text-sm shadow-[0_10px_30px_rgba(203,161,53,0.3)] hover:-translate-y-1">
+                    View Projects
+                </a>
+                <a href="tel:+919876543210" class="border-2 border-white text-white px-8 py-4 rounded-sm font-bold hover:bg-white hover:text-primary transition-all duration-300 uppercase tracking-wider text-sm hover:-translate-y-1">
+                    Call Now
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <a href="#projects" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white opacity-70 hover:opacity-100 hover:text-secondary transition-all animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </a>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Our Portfolio</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-primary mt-3">Featured Projects</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="bg-white rounded-lg overflow-hidden group hover-zoom-card fade-in shadow-xl shadow-gray-200/50">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1510627489930-0c1b0bfb6785?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="DTCP Approved Plots" class="w-full h-full object-cover hover-zoom-img">
+                        <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 text-xs font-bold rounded-sm uppercase tracking-wider backdrop-blur-md bg-opacity-90">
+                            Plots
+                        </div>
+                        <div class="absolute top-4 right-4 bg-secondary text-primary px-3 py-1 text-xs font-bold rounded-sm uppercase tracking-wider shadow-lg">
+                            Ready
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-4">
+                            <h3 class="text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">Elite Green Valley</h3>
+                            <p class="text-gray-500 text-sm flex items-center"><i class="fas fa-map-marker-alt text-secondary mr-2 w-4"></i>Coimbatore, TN</p>
+                        </div>
+                        <p class="text-3xl font-bold text-primary mb-6">₹ 25 L <span class="text-sm text-gray-400 font-normal">onwards</span></p>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-2 text-sm text-gray-600 border-t border-b border-gray-100 py-6 mb-6">
+                            <div class="flex items-center"><i class="fas fa-check-circle text-secondary mr-2"></i>DTCP Approved</div>
+                            <div class="flex items-center"><i class="fas fa-check-circle text-secondary mr-2"></i>1200+ Sq.Ft</div>
+                            <div class="flex items-center"><i class="fas fa-check-circle text-secondary mr-2"></i>Gated Layout</div>
+                            <div class="flex items-center"><i class="fas fa-check-circle text-secondary mr-2"></i>Bank Loan</div>
+                        </div>
+                        <a href="#contact" class="block text-center border-2 border-primary text-primary hover:bg-primary hover:text-white px-4 py-3.5 rounded-sm font-bold transition-all duration-300 w-full uppercase text-sm tracking-widest">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white rounded-lg overflow-hidden group hover-zoom-card fade-in shadow-xl shadow-gray-200/50" style="transition-delay: 100ms;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Villas" class="w-full h-full object-cover hover-zoom-img">
+                        <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 text-xs font-bold rounded-sm uppercase tracking-wider backdrop-blur-md bg-opacity-90">
+                            Villas
+                        </div>
+                        <div class="absolute top-4 right-4 bg-secondary text-primary px-3 py-1 text-xs font-bold rounded-sm uppercase tracking-wider shadow-lg">
+                            New Launch
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-4">
+                            <h3 class="text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">Royal Oak Villas</h3>
+                            <p class="text-gray-500 text-sm flex items-center"><i class="fas fa-map-marker-alt text-secondary mr-2 w-4"></i>ECR, Chennai</p>
+                        </div>
+                        <p class="text-3xl font-bold text-primary mb-6">₹ 1.2 Cr <span class="text-sm text-gray-400 font-normal">onwards</span></p>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-2 text-sm text-gray-600 border-t border-b border-gray-100 py-6 mb-6">
+                            <div class="flex items-center"><i class="fas fa-bed text-secondary mr-2"></i>3 & 4 BHK</div>
+                            <div class="flex items-center"><i class="fas fa-swimmer text-secondary mr-2"></i>Clubhouse</div>
+                            <div class="flex items-center"><i class="fas fa-car text-secondary mr-2"></i>Covered Parking</div>
+                            <div class="flex items-center"><i class="fas fa-tree text-secondary mr-2"></i>Private Garden</div>
+                        </div>
+                        <a href="#contact" class="block text-center border-2 border-primary text-primary hover:bg-primary hover:text-white px-4 py-3.5 rounded-sm font-bold transition-all duration-300 w-full uppercase text-sm tracking-widest">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white rounded-lg overflow-hidden group hover-zoom-card fade-in shadow-xl shadow-gray-200/50" style="transition-delay: 200ms;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Farm Lands" class="w-full h-full object-cover hover-zoom-img">
+                        <div class="absolute top-4 left-4 bg-primary text-white px-3 py-1 text-xs font-bold rounded-sm uppercase tracking-wider backdrop-blur-md bg-opacity-90">
+                            Farm
+                        </div>
+                        <div class="absolute top-4 right-4 bg-secondary text-primary px-3 py-1 text-xs font-bold rounded-sm uppercase tracking-wider shadow-lg">
+                            Hot Selling
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="mb-4">
+                            <h3 class="text-2xl font-bold text-primary mb-2 group-hover:text-secondary transition-colors">Nature's Canopy</h3>
+                            <p class="text-gray-500 text-sm flex items-center"><i class="fas fa-map-marker-alt text-secondary mr-2 w-4"></i>Yelagiri Hills, TN</p>
+                        </div>
+                        <p class="text-3xl font-bold text-primary mb-6">₹ 45 L <span class="text-sm text-gray-400 font-normal">onwards</span></p>
+                        <div class="grid grid-cols-2 gap-y-3 gap-x-2 text-sm text-gray-600 border-t border-b border-gray-100 py-6 mb-6">
+                            <div class="flex items-center"><i class="fas fa-leaf text-secondary mr-2"></i>Managed Farm</div>
+                            <div class="flex items-center"><i class="fas fa-apple-alt text-secondary mr-2"></i>Fruit Trees</div>
+                            <div class="flex items-center"><i class="fas fa-water text-secondary mr-2"></i>Water Facility</div>
+                            <div class="flex items-center"><i class="fas fa-road text-secondary mr-2"></i>Tar Roads</div>
+                        </div>
+                        <a href="#contact" class="block text-center border-2 border-primary text-primary hover:bg-primary hover:text-white px-4 py-3.5 rounded-sm font-bold transition-all duration-300 w-full uppercase text-sm tracking-widest">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="relative fade-in order-2 lg:order-1 mt-10 lg:mt-0">
+                    <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About Green Land Promoters" class="rounded-sm shadow-2xl relative z-10 w-full h-[600px] object-cover">
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-8 -left-8 w-2/3 h-full border-8 border-background z-0 hidden md:block"></div>
+                    <div class="absolute -top-8 -right-8 w-1/2 h-1/2 bg-gray-100 z-0 hidden md:block"></div>
+                    
+                    <!-- Experience Badge -->
+                    <div class="absolute -bottom-10 right-10 bg-primary text-white p-8 z-20 shadow-2xl rounded-sm">
+                        <p class="text-5xl font-bold text-secondary mb-1">15+</p>
+                        <p class="text-sm uppercase tracking-widest font-bold">Years of Trust</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in order-1 lg:order-2">
+                    <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Our Legacy</span>
+                    <h2 class="text-3xl md:text-5xl font-bold text-primary mt-3 mb-8 leading-[1.2]">Building Trust,<br>Delivering Excellence.</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        At Green Land Promoters, we don't just sell properties; we build legacies. With deep roots in the Tamil Nadu real estate market, we have established ourselves as pioneers in delivering premium residential spaces that appreciate in value and enrich lives.
+                    </p>
+                    <p class="text-gray-600 mb-10 leading-relaxed">
+                        Our core philosophy revolves around uncompromising quality, complete transparency, and flawless legal clarity. Every project we undertake is meticulously planned with world-class amenities to offer the best ROI and a serene living environment for your family.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-secondary">
+                                    <i class="fas fa-check-double text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-primary mb-1">100% Clear Title</h4>
+                                <p class="text-gray-500">All properties undergo rigorous legal scrutiny for peace of mind.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-secondary">
+                                    <i class="fas fa-hand-holding-usd text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-primary mb-1">High ROI</h4>
+                                <p class="text-gray-500">Strategically chosen locations ensuring maximum appreciation.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-secondary">
+                                    <i class="fas fa-users text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-primary mb-1">2000+ Happy Families</h4>
+                                <p class="text-gray-500">A growing community of satisfied customers across South India.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="py-24 bg-primary text-white relative overflow-hidden">
+        <!-- Abstract Background -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#CBA135 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Lifestyle Upgraded</span>
+                <h2 class="text-3xl md:text-5xl font-bold mt-3 text-white">World-Class Amenities</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Amenity 1 -->
+                <div class="group p-8 bg-[#252525] hover:bg-secondary rounded-sm transition-all duration-500 fade-in border border-gray-800 hover:border-secondary">
+                    <i class="fas fa-shield-alt text-4xl text-secondary group-hover:text-primary transition-colors duration-500 mb-6"></i>
+                    <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors duration-500 mb-3">Gated Community</h3>
+                    <p class="text-gray-400 text-sm group-hover:text-primary/80 transition-colors duration-500">24/7 security with full compound wall and strict CCTV surveillance.</p>
+                </div>
+
+                <!-- Amenity 2 -->
+                <div class="group p-8 bg-[#252525] hover:bg-secondary rounded-sm transition-all duration-500 fade-in border border-gray-800 hover:border-secondary" style="transition-delay: 100ms;">
+                    <i class="fas fa-water text-4xl text-secondary group-hover:text-primary transition-colors duration-500 mb-6"></i>
+                    <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors duration-500 mb-3">24x7 Water</h3>
+                    <p class="text-gray-400 text-sm group-hover:text-primary/80 transition-colors duration-500">Huge overhead tanks and direct pipeline connections to every plot.</p>
+                </div>
+
+                <!-- Amenity 3 -->
+                <div class="group p-8 bg-[#252525] hover:bg-secondary rounded-sm transition-all duration-500 fade-in border border-gray-800 hover:border-secondary" style="transition-delay: 200ms;">
+                    <i class="fas fa-road text-4xl text-secondary group-hover:text-primary transition-colors duration-500 mb-6"></i>
+                    <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors duration-500 mb-3">Blacktop Roads</h3>
+                    <p class="text-gray-400 text-sm group-hover:text-primary/80 transition-colors duration-500">Wide 40ft & 30ft international standard internal tar roads.</p>
+                </div>
+
+                <!-- Amenity 4 -->
+                <div class="group p-8 bg-[#252525] hover:bg-secondary rounded-sm transition-all duration-500 fade-in border border-gray-800 hover:border-secondary" style="transition-delay: 300ms;">
+                    <i class="fas fa-lightbulb text-4xl text-secondary group-hover:text-primary transition-colors duration-500 mb-6"></i>
+                    <h3 class="text-xl font-bold text-white group-hover:text-primary transition-colors duration-500 mb-3">Street Lights</h3>
+                    <p class="text-gray-400 text-sm group-hover:text-primary/80 transition-colors duration-500">Eco-friendly solar powered street lights glowing across the layout.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-background">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Glimpse Forward</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-primary mt-3">Project Gallery</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="relative h-72 overflow-hidden rounded-lg group fade-in shadow-md">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div class="text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fas fa-search-plus text-secondary text-4xl mb-3"></i>
+                            <p class="text-white font-bold tracking-widest uppercase text-sm">Villa Exterior</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Spanning across multiple cols/rows conceptually if using masonry, but sticking to flex grid here -->
+                <div class="relative h-72 overflow-hidden rounded-lg group fade-in shadow-md" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div class="text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fas fa-search-plus text-secondary text-4xl mb-3"></i>
+                            <p class="text-white font-bold tracking-widest uppercase text-sm">Living Area</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-72 overflow-hidden rounded-lg group fade-in shadow-md" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div class="text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fas fa-search-plus text-secondary text-4xl mb-3"></i>
+                            <p class="text-white font-bold tracking-widest uppercase text-sm">Kitchen Elite</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-72 overflow-hidden rounded-lg group fade-in shadow-md">
+                    <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div class="text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fas fa-search-plus text-secondary text-4xl mb-3"></i>
+                            <p class="text-white font-bold tracking-widest uppercase text-sm">Layout Masterplan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-72 overflow-hidden rounded-lg group fade-in shadow-md" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div class="text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fas fa-search-plus text-secondary text-4xl mb-3"></i>
+                            <p class="text-white font-bold tracking-widest uppercase text-sm">Site View</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-72 overflow-hidden rounded-lg group fade-in shadow-md" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1593696140826-c58b021acf8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gallery Image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                        <div class="text-center translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                            <i class="fas fa-search-plus text-secondary text-4xl mb-3"></i>
+                            <p class="text-white font-bold tracking-widest uppercase text-sm">Amenities Area</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center">
+                <button class="bg-primary text-white px-8 py-3 rounded-sm font-bold hover:bg-secondary transition-colors duration-300 uppercase tracking-wide text-sm">View Full Gallery</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Words of Trust</span>
+                <h2 class="text-3xl md:text-5xl font-bold text-primary mt-3">Client Testimonials</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-10 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-300 fade-in relative border border-gray-100">
+                    <i class="fas fa-quote-left text-5xl text-gray-200 absolute top-6 right-8"></i>
+                    <div class="flex text-secondary mb-6 text-sm">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed relative z-10 text-lg">"Purchasing a villa with Green Land Promoters was the best decision. The build quality is premium, and the transparency throughout the process was highly professional."</p>
+                    <div class="flex items-center mt-auto">
+                        <div class="w-14 h-14 bg-gray-300 rounded-full overflow-hidden mr-4 border-2 border-secondary">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary">Rajesh Kumar</h4>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-widest">Villa Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-10 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-300 fade-in relative border border-gray-100" style="transition-delay: 100ms;">
+                    <i class="fas fa-quote-left text-5xl text-gray-200 absolute top-6 right-8"></i>
+                    <div class="flex text-secondary mb-6 text-sm">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed relative z-10 text-lg">"We bought an investment plot in Coimbatore. The appreciation in value has been excellent. Highly recommend them for legal clarity and perfect documentation."</p>
+                    <div class="flex items-center mt-auto">
+                        <div class="w-14 h-14 bg-gray-300 rounded-full overflow-hidden mr-4 border-2 border-secondary">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary">Priya Sharma</h4>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-widest">NRI Investor</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-gray-50 p-10 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-300 fade-in relative border border-gray-100" style="transition-delay: 200ms;">
+                    <i class="fas fa-quote-left text-5xl text-gray-200 absolute top-6 right-8"></i>
+                    <div class="flex text-secondary mb-6 text-sm">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="text-gray-600 mb-8 leading-relaxed relative z-10 text-lg">"The amenities provided at their Yelagiri farm community are top-notch. It's a perfect weekend getaway for my family. Customer service is always genuinely responsive."</p>
+                    <div class="flex items-center mt-auto">
+                        <div class="w-14 h-14 bg-gray-300 rounded-full overflow-hidden mr-4 border-2 border-secondary">
+                            <img src="https://randomuser.me/api/portraits/men/86.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary">Karthik S.</h4>
+                            <p class="text-xs font-bold text-secondary uppercase tracking-widest">Farm Owner</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-[#111111] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Form -->
+                <div class="fade-in bg-[#1a1a1a] p-10 rounded-lg shadow-2xl border border-gray-800">
+                    <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Let's Connect</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-6 text-white">Schedule a Site Visit</h2>
+                    <p class="text-gray-400 mb-8">Fill out the form below and our property expert will get back to you immediately.</p>
+                    
+                    <form class="space-y-6" id="contactForm" onsubmit="event.preventDefault(); alert('Luxury property enquiry submitted successfully! Our expert will call you shortly.'); this.reset();">
+                        <div>
+                            <label for="name" class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wide">Full Name *</label>
+                            <input type="text" id="name" required class="w-full bg-[#111111] border border-gray-800 rounded-sm px-4 py-4 text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" placeholder="Enter your name">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wide">Phone Number *</label>
+                            <input type="tel" id="phone" required class="w-full bg-[#111111] border border-gray-800 rounded-sm px-4 py-4 text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors" placeholder="+91 98765 43210">
+                        </div>
+                        <div>
+                            <label for="location" class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wide">Interested Project *</label>
+                            <select id="location" required class="w-full bg-[#111111] border border-gray-800 rounded-sm px-4 py-4 text-gray-300 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors appearance-none">
+                                <option value="" disabled selected>Select a project</option>
+                                <option value="coimbatore">Elite Green Valley - Coimbatore (Plots)</option>
+                                <option value="chennai">Royal Oak Villas - Chennai (Villas)</option>
+                                <option value="yelagiri">Nature's Canopy - Yelagiri (Farm)</option>
+                                <option value="other">General Enquiry</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-secondary text-primary font-bold py-4 rounded-sm hover:bg-white transition-all duration-300 uppercase tracking-widest flex items-center justify-center group shadow-[0_4px_20px_rgba(203,161,53,0.3)] mt-8">
+                            Enquire Now <i class="fas fa-arrow-right ml-3 group-hover:translate-x-2 transition-transform"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Contact Info & Map -->
+                <div class="fade-in flex flex-col">
+                    <div class="mb-10">
+                        <span class="text-secondary font-bold tracking-[0.15em] uppercase text-sm">Reach Us</span>
+                        <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-10 text-white">Visit Our Headquarters</h2>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="w-14 h-14 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center shrink-0">
+                                    <i class="fas fa-map-marker-alt text-secondary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <p class="font-bold text-xl text-white mb-2">Corporate Office</p>
+                                    <p class="text-gray-400 leading-relaxed">123, Premium Tower, Anna Salai,<br>Chennai, Tamil Nadu - 600002</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-14 h-14 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center shrink-0">
+                                    <i class="fas fa-phone-alt text-secondary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <p class="font-bold text-xl text-white mb-2">Call Center</p>
+                                    <p class="text-gray-400">+91 98765 43210 (Sales)</p>
+                                    <p class="text-gray-400">+91 98765 43211 (Support)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="w-14 h-14 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center shrink-0">
+                                    <i class="fas fa-envelope text-secondary text-xl"></i>
+                                </div>
+                                <div class="ml-5">
+                                    <p class="font-bold text-xl text-white mb-2">Direct Mail</p>
+                                    <p class="text-gray-400">info@greenlandpromoters.com</p>
+                                    <p class="text-gray-400">sales@greenlandpromoters.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Google Map Embed - Takes up remaining space -->
+                    <div class="flex-grow rounded-lg overflow-hidden shadow-xl min-h-[350px] mt-8 lg:mt-0">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124376.5413346933!2d80.14175782728256!3d13.047807759550993!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a5265ea4f7d3361%3A0x6e61a70b6863d433!2sChennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1711200000000!5m2!1sen!2sin" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; min-height: 350px;"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-gray-400 py-16 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12 border-b border-gray-800 pb-12">
+                <div class="lg:col-span-1">
+                    <a href="#" class="text-3xl font-bold tracking-wider text-white inline-block mb-6">
+                        <span class="text-secondary">GREEN LAND</span>
+                    </a>
+                    <p class="text-sm text-gray-500 mb-8 leading-relaxed">Trusted Premium Real Estate developers in Tamil Nadu. We turn your dream home into reality with pristine locations and world-class amenities.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-all duration-300"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-all duration-300"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-12 h-12 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-all duration-300"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-12 h-12 bg-[#1a1a1a] border border-gray-800 rounded-full flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-all duration-300"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-4 border-secondary pl-3">Quick Links</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Home</a></li>
+                        <li><a href="#about" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">About Us</a></li>
+                        <li><a href="#projects" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Current Projects</a></li>
+                        <li><a href="#gallery" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Gallery</a></li>
+                        <li><a href="#contact" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-4 border-secondary pl-3">Projects</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Elite Green Valley</a></li>
+                        <li><a href="#" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Royal Oak Villas</a></li>
+                        <li><a href="#" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Nature's Canopy</a></li>
+                        <li><a href="#" class="hover:text-secondary hover:translate-x-2 transition-all duration-300 inline-block">Crystal Lake Town</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 uppercase tracking-wider text-sm border-l-4 border-secondary pl-3">Newsletter</h4>
+                    <p class="text-sm text-gray-500 mb-4">Subscribe to our newsletter for the latest updates and property launches.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); alert('Subscribed to Green Land Newsletter!'); this.reset();">
+                        <input type="email" placeholder="Your email adddress" required class="bg-[#1a1a1a] border border-gray-800 text-white px-4 py-3 w-full focus:outline-none focus:border-secondary text-sm">
+                        <button type="submit" class="bg-secondary text-primary px-4 py-3 font-bold hover:bg-white transition-colors"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 font-medium">
+                <p>&copy; <span id="year">2026</span> Green Land Promoters. All rights reserved.</p>
+                <div class="mt-4 md:mt-0 space-x-4">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-8 right-8 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_20px_rgba(37,211,102,0.5)] hover:bg-[#1ebd59] hover:scale-110 transition-all duration-300 z-50 animate-bounce">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Sticky Navbar Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-xl', 'bg-opacity-95', 'backdrop-blur-md');
+                navbar.classList.remove('py-2');
+            } else {
+                navbar.classList.remove('shadow-xl', 'bg-opacity-95', 'backdrop-blur-md');
+            }
+        });
+
+        // Scroll Fade-In Animation using Intersection Observer
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Stop observing once animated
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        fadeElements.forEach(el => {
+            fadeObserver.observe(el);
+        });
+    </script>
+</body>
+</html>
